@@ -132,6 +132,9 @@ export default function toBmfInfo(project: Project, fontFamily = ''): BMFont {
     common,
     pages,
     chars,
-    kernings,
+    kernings: {
+      list: [],
+      count: 0,
+    },
   }
 }
