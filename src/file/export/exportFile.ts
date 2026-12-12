@@ -9,21 +9,26 @@ export default function exportFile(
   config: ConfigItem,
   fontName: string,
   fileName: string,
-): void {
-  const zip = new JSZip()
-  const { packCanvas, name } = project
-  const bmfont = toBmfInfo(project, fontName)
-  const text = config.getString(bmfont)
-  const saveFileName = fileName || name
+): Promise<void> {
+  return new Promise((resolve) => {
+    const zip = new JSZip()
+    const { packCanvas, name } = project
+    const bmfont = toBmfInfo(project, fontName)
+    const text = config.getString(bmfont)
+    const saveFileName = fileName || name
 
-  zip.file(`${saveFileName}.${config.ext}`, text)
+    zip.file(`${saveFileName}.${config.ext}`, text)
 
-  if (packCanvas) {
-    packCanvas.toBlob((blob) => {
-      if (blob) zip.file(`${saveFileName}.png`, blob)
-      zip
-        .generateAsync({ type: 'blob' })
-        .then((content) => saveAs(content, `${saveFileName}.zip`))
-    })
-  }
+    if (packCanvas) {
+      packCanvas.toBlob((blob) => {
+        if (blob) zip.file(`${saveFileName}.png`, blob)
+        zip
+          .generateAsync({ type: 'blob' })
+          .then((content) => {
+            saveAs(content, `${saveFileName}.zip`);
+            resolve();
+          })
+      })
+    }
+  })
 }

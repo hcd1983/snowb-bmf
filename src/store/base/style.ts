@@ -6,7 +6,7 @@ import Stroke from './stroke'
 import Shadow from './shadow'
 
 class Style {
-  readonly font: Font
+  font: Font
 
   readonly fill: Fill
 

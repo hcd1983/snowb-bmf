@@ -19,6 +19,7 @@ import DialogActions from '@mui/material/DialogActions'
 import { useProject } from 'src/store/hooks'
 import { configList, exportFile } from 'src/file/export'
 import GridInput from 'src/app/components/GridInput/GridInput'
+import { FontResource } from 'src/store'
 
 interface ButtonExportProps {
   className?: string
@@ -37,6 +38,7 @@ const ButtonExport: FunctionComponent<ButtonExportProps> = (
   const [fileName, setFileName] = useState(project.name)
 
   const handleOpen = useCallback(() => {
+    console.log({...project.style.font.fonts[0]});
     setFontName(project.style.font.mainFamily)
     setFileName(project.name)
     setShowPreview(false)
@@ -58,6 +60,14 @@ const ButtonExport: FunctionComponent<ButtonExportProps> = (
   const handleChange = (e: SelectChangeEvent<number>) => {
     setVal(e.target.value as number)
   }
+
+  const handleExportAll = useCallback(async () => {
+    while (project.style.font.fonts.length) {
+      await exportFile(project, list[val], project.style.font.mainFamily, project.style.font.mainFamily);
+      project.style.font.removeFont(project.style.font.mainFont as FontResource);
+      await new Promise(resolve => setTimeout(resolve, 2000));
+    }
+  }, [project, list]);
 
   const handleSave = useCallback(() => {
     exportFile(project, list[val], fontName, fileName)
@@ -128,6 +138,11 @@ const ButtonExport: FunctionComponent<ButtonExportProps> = (
         <DialogActions>
           <Button autoFocus onClick={handleSave} color='inherit'>
             Save
+          </Button>
+        </DialogActions>
+        <DialogActions>
+          <Button autoFocus onClick={handleExportAll} color='inherit'>
+            Export All
           </Button>
         </DialogActions>
       </Dialog>

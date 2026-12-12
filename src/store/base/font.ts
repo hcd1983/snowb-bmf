@@ -35,6 +35,7 @@ class Font {
 
   sharp = 80
 
+
   get mainFont() {
     if (this.fonts.length > 0) return this.fonts[0]
     return null
